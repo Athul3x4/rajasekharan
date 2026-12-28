@@ -9,6 +9,10 @@
 <meta property="og:description" content="നിരൂപകൻ, കവി, അധ്യാപകൻ. ജീവിതവും കൃതികളും.">
 <meta property="og:type" content="profile">
 <meta name="theme-color" content="#0e4245">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<meta name="apple-mobile-web-app-title" content="രാജശേഖരൻ">
 <style>
 @font-face{font-family:Anek;src:url(fonts/anek-malayalam-malayalam-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}
 @font-face{font-family:Anek;src:url(fonts/anek-malayalam-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
@@ -90,6 +94,17 @@ h3{font:700 1.3rem/1.5 Anek,sans-serif;border-top:8px solid var(--c);padding-top
 .books b{font-weight:600;display:block}
 .books li span{color:var(--soft);font-size:.92rem}
 
+/* install */
+.install{position:fixed;z-index:5;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#fff;color:var(--ink);border-top:8px solid var(--c-crit);box-shadow:0 10px 44px rgba(4,30,32,.42);padding:18px 20px 20px;display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 16px}
+.install[hidden],#getapp[hidden],.install button[hidden]{display:none}
+.install img{width:60px;height:60px;border-radius:13px}
+.install strong{display:block;font:700 1.25rem/1.4 Anek,sans-serif}
+.install p{font-size:1rem;line-height:1.7}
+.install .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.install button{font:600 1.05rem/1.4 Anek,sans-serif;min-height:46px;padding:8px 20px;border:2px solid var(--wall);background:#fff;color:var(--wall);cursor:pointer}
+.install .go{background:var(--wall);color:#fff;flex:1 1 auto}
+#getapp{font:600 1rem/1.5 Anek,sans-serif;background:none;border:0;border-bottom:2px solid var(--c-crit);color:#fff;padding:8px 0 6px;cursor:pointer}
+
 footer{background:#e4ecea;margin-top:clamp(60px,9vw,110px);padding-bottom:56px}
 footer section{padding-top:56px}
 footer ol{counter-reset:s}
@@ -110,12 +125,12 @@ footer p{max-width:41em}
  .awards li{grid-template-columns:3.6rem minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spine{transition:none}}
-@media print{.shelf,.card,nav{display:none}.hero{background:none;color:#000}h1 span,.name p{color:#000}}
+@media print{.install,.shelf,.card,nav{display:none}.hero{background:none;color:#000}h1 span,.name p{color:#000}}
 </style>
 </head>
 <body>
 <header class="hero">
-<nav aria-label="ഉള്ളടക്കം"><a href="#jeevitham">ജീവിതം</a><a href="#kaalarekha">കാലരേഖ</a><a href="#puraskaram">പുരസ്കാരങ്ങൾ</a><a href="#pusthakam">പുസ്തകങ്ങൾ</a><a href="#avalambam">അവലംബം</a></nav>
+<nav aria-label="ഉള്ളടക്കം"><a href="#jeevitham">ജീവിതം</a><a href="#kaalarekha">കാലരേഖ</a><a href="#puraskaram">പുരസ്കാരങ്ങൾ</a><a href="#pusthakam">പുസ്തകങ്ങൾ</a><a href="#avalambam">അവലംബം</a><button type="button" id="getapp" hidden>ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</button></nav>
 <div class="name">
 <h1><span>ഡോ. എസ്.</span>രാജശേഖരൻ</h1>
 <p>നിരൂപകൻ, കവി, അധ്യാപകൻ. വൈലോപ്പിള്ളിക്കവിതയെയും മലയാളകവിതയിലെ പരിസ്ഥിതിബോധത്തെയും മലയാളിയുടെ ഭാഷാശീലങ്ങളെയും കുറിച്ച് പതിറ്റാണ്ടുകളായി എഴുതുന്നു.</p>
@@ -263,6 +278,11 @@ footer p{max-width:41em}
 </div>
 </section>
 </footer>
+<aside class="install" id="install" aria-labelledby="installname" hidden>
+<img src="icons/192.png" alt="" width="60" height="60">
+<div><strong id="installname">ഈ പേജ് ആപ്പായി സൂക്ഷിക്കൂ</strong><p id="installhow">ഹോം സ്ക്രീനിൽ നിന്ന് നേരിട്ട് തുറക്കാം. ഇന്റർനെറ്റ് ഇല്ലാത്തപ്പോഴും വായിക്കാം.</p></div>
+<div class="acts"><button type="button" class="go" id="installgo">ഇൻസ്റ്റാൾ ചെയ്യുക</button><button type="button" id="installno">പിന്നീട്</button></div>
+</aside>
 <script>
 (function(){
   var shelf=document.getElementById('shelf'),out=document.getElementById('picked'),books=[];
@@ -285,6 +305,31 @@ footer p{max-width:41em}
     el.onclick=function(){pick(b,el)};shelf.append(el);
     if(!n)pick(b,el);
   });
+})();
+</script>
+<script>
+(function(){
+  if(location.protocol.indexOf('http')!==0)return;
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+  var $=function(i){return document.getElementById(i)},box=$('install'),go=$('installgo'),link=$('getapp'),saved=null,WEEK=6048e5;
+  function snoozed(){try{return Date.now()-(+localStorage.getItem('installLater')||0)<WEEK}catch(e){return false}}
+  function offer(){link.hidden=false;if(!snoozed())box.hidden=false}
+  function manual(text){$('installhow').textContent=text;go.hidden=true;$('installno').textContent='ശരി';offer()}
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();saved=e;offer()});
+  addEventListener('appinstalled',function(){saved=null;box.hidden=link.hidden=true});
+  // The browser shows its own install window only after a tap.
+  function ask(){
+    if(!saved){box.hidden=false;return}
+    var p=saved;saved=null;box.hidden=link.hidden=true;p.prompt();
+  }
+  go.onclick=ask;link.onclick=ask;
+  $('installno').onclick=function(){box.hidden=true;try{localStorage.setItem('installLater',Date.now())}catch(e){}};
+  var ua=navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))
+    manual('ബ്രൗസറിലെ Share ബട്ടൺ അമർത്തി ‘Add to Home Screen’ തിരഞ്ഞെടുക്കുക. ഇന്റർനെറ്റ് ഇല്ലാത്തപ്പോഴും വായിക്കാം.');
+  else if(/Android/.test(ua)&&/Firefox/.test(ua))
+    manual('ബ്രൗസർ മെനു തുറന്ന് ‘Install’ അല്ലെങ്കിൽ ‘Add to Home screen’ തിരഞ്ഞെടുക്കുക. ഇന്റർനെറ്റ് ഇല്ലാത്തപ്പോഴും വായിക്കാം.');
 })();
 </script>
 </body>

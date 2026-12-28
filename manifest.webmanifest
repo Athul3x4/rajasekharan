@@ -1,0 +1,16 @@
+{
+  "name": "ഡോ. എസ്. രാജശേഖരൻ",
+  "short_name": "രാജശേഖരൻ",
+  "description": "നിരൂപകനും കവിയും അധ്യാപകനുമായ ഡോ. എസ്. രാജശേഖരന്റെ ജീവിതവും കൃതികളും.",
+  "lang": "ml",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e4245",
+  "theme_color": "#0e4245",
+  "icons": [
+    {"src": "icons/192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
